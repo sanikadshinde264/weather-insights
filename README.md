@@ -115,7 +115,7 @@ Weather Insights delivers accurate, live weather information for any city or cur
 ### 1. Get the project
 ```bash
 git clone https://github.com/sanikadshinde264/weather-insights.git
-cd Weather-Insights
+cd weather-insights
 ```
 
 ### 2. Install dependencies
