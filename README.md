@@ -55,7 +55,7 @@ This project has no static dataset — all weather data is fetched live from the
 
 ## 📁 Project Directory Structure
 ```text
-Weather-Insights/
+weather-insights/
 ├── public/
 │   ├── favicon.ico
 │   ├── index.html
@@ -114,7 +114,7 @@ Weather Insights delivers accurate, live weather information for any city or cur
 
 ### 1. Get the project
 ```bash
-git clone https://github.com/your-username/Weather-Insights.git
+git clone https://github.com/sanikadshinde264/weather-insights.git
 cd Weather-Insights
 ```
 
