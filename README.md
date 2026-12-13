@@ -106,10 +106,6 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ![Weather details and temperature graph](screenshots/result.png)
 
-## 🚀 Live Demo
-
-Coming soon.
-
 ## 🔮 Future Enhancements
 
 - Move the API key into a `.env` file
@@ -123,7 +119,7 @@ Coming soon.
 
 **Sanika Shinde**
 
-- 📧 **Email:** [sanikadshinde264@gmail.com](mailto:sanikadshinde264@gmail.com)
+- 📧 **Email:** [sanikadeepakshinde@gmail.com](mailto:sanikadeepakshinde@gmail.com)
 - 💼 **LinkedIn:** [linkedin.com/in/sanikadshinde264](https://www.linkedin.com/in/sanikadshinde264)
 - 🐙 **GitHub:** [github.com/sanikadshinde264](https://github.com/sanikadshinde264)
 
