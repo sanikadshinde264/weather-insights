@@ -1,59 +1,33 @@
 # 🌦️ Weather Insights
 
-A responsive React weather app that shows live conditions for any city (or your current location) with an animated real-time temperature trend graph.
+## 🔎 Project Overview
 
----
-
-## 🔎 Overview
-Weather Insights is a single-page React application that fetches live weather data from the **OpenWeatherMap API**. Users can search by city name or use their device's geolocation to get weather for their current location. Results are shown on a clean weather card — temperature, condition icon, feels-like, high/low, humidity, wind speed, and pressure — alongside a custom SVG graph that animates a live-updating temperature trend.
-
----
-
-## ❓ Problem Statement
-Checking the weather often means digging through cluttered sites full of ads and unnecessary detail. Weather Insights solves that by providing:
-- A single, distraction-free screen with the weather details that actually matter
-- Search by city name **or** one-tap lookup using the browser's geolocation
-- Instant visual feedback (loading spinner, inline error messages) instead of a blank or broken screen
-- A lightweight live-trend visualization without pulling in a full charting library
-
----
+Weather Insights is a responsive, single-page React application that shows current weather for any city or your current location. It fetches data from the OpenWeatherMap API and presents it on a clean, distraction-free weather card with an animated temperature graph.
 
 ## ✨ Features
+
 - 🔍 Search weather by city name
-- 📍 "Use Current Location" button powered by browser geolocation
-- 🌡️ Live conditions: temperature, feels-like, high/low, description, and icon
-- 💧 Humidity, 🌬️ wind speed, and 🧭 pressure readouts
-- 📊 Custom animated SVG graph showing a live-updating temperature trend
-- ⏳ Loading spinner and inline error handling (invalid city, denied location access, network issues)
-- 📱 Fully responsive, image-backed UI
+- 📍 Get weather for your current location using browser geolocation
+- 🌡️ View temperature, feels-like, high/low, description and condition icon
+- 💧 View humidity, wind speed and pressure
+- 📊 Animated SVG temperature graph (simulated movement around the current temperature)
+- ⏳ Loading spinner and inline error messages
+- 📱 Responsive, image-backed interface
 
----
+## 🛠️ Technologies Used
 
-## 🗂️ Dataset
-This project has no static dataset — all weather data is fetched live from the **OpenWeatherMap Current Weather API** based on the city name or coordinates the user provides. Nothing is persisted; each search simply replaces the data shown on screen.
+| Technology | Purpose |
+|---|---|
+| ⚛️ React 19 (Create React App) | Frontend framework |
+| ⚡ JavaScript (ES6+) | Application logic |
+| 🌐 HTML5 and 🎨 CSS3 | Structure and styling |
+| 📊 SVG | Custom temperature graph |
+| 🔗 Fetch API | Data fetching |
+| ☁️ OpenWeatherMap API | Weather data |
+| 📍 Geolocation API | Current location |
 
----
+## 📁 Project Structure
 
-## 🛠️ Tools & Technologies
-- **Frontend:** React 19 (Create React App / `react-scripts`)
-- **Language:** JavaScript (ES6+), HTML5, CSS3
-- **Data fetching:** native `fetch` API
-- **Graphing:** hand-built SVG line graph (no external charting library)
-- **Weather data:** OpenWeatherMap API
-- **Browser API:** Geolocation API
-
----
-
-## ⚙️ Methods 
-1. **Data fetching:** `App.js` builds an OpenWeatherMap request URL (by city name or lat/lon) and calls it with `fetch`, handling loading and error states via React state hooks.
-2. **Geolocation:** `getLocalWeather` uses `navigator.geolocation.getCurrentPosition` to grab coordinates and reuses the same fetch helper, falling back to an error message if access is denied or unsupported.
-3. **Weather display:** `components/weather.js` renders the returned data into a weather card — condition icon, temperature, and a detail grid (feels-like, high/low, humidity, wind, pressure).
-4. **Live trend graph:** `components/RealtimeGraph.js` seeds 8 points around the current temperature, then drifts them at a 1-second interval with `setInterval`, redrawing an SVG `path` and dots via `useMemo` for a smooth "live" animation effect.
-5. **Styling:** A full-bleed background image with a dark overlay (`App.css`) keeps the card and text readable across screen sizes.
-
----
-
-## 📁 Project Directory Structure
 ```text
 weather-insights/
 ├── public/
@@ -63,13 +37,14 @@ weather-insights/
 │   ├── logo512.png
 │   ├── manifest.json
 │   └── robots.txt
+├── screenshots/              # Application screenshots
 ├── src/
 │   ├── components/
-│   │   ├── weather.js            Weather card (details + trend graph)
-│   │   └── RealtimeGraph.js      Animated SVG live temperature trend
+│   │   ├── weather.js        # Weather card
+│   │   └── RealtimeGraph.js  # Animated temperature graph
 │   ├── images/
 │   │   └── background.jpg
-│   ├── App.js                    App shell, search, geolocation, fetch logic
+│   ├── App.js                # Search, geolocation and fetch logic
 │   ├── App.css
 │   ├── index.js
 │   ├── index.css
@@ -81,78 +56,77 @@ weather-insights/
 └── README.md
 ```
 
----
-
-## 🖥️ Output
-The app runs as a single screen at `http://localhost:3000`:
-- A search bar with **Search** and **📍 Loc** (current location) buttons
-- A weather card showing the city name, condition icon, temperature, and description
-- A **Live Trend** SVG graph that continuously animates near the current temperature
-- A detail grid for feels-like, high/low, humidity, wind speed, and pressure
-- Inline loading spinner and error messages for invalid cities or denied location access
-
----
-
-## 💡 Key Insights
-- A native `fetch` call plus a few React state hooks is enough to build a fully working weather lookup — no extra HTTP client needed.
-- A small hand-rolled SVG path (via `useMemo`) can deliver a convincing "live" chart without pulling in a full charting library.
-- Resetting state immediately when a new search starts (before the network call resolves) avoids showing stale data while loading.
-
----
-
-## ✅ Results & Conclusion
-Weather Insights delivers accurate, live weather information for any city or current location through a fast, minimal, single-page interface, complete with a lightweight animated trend visualization — all without external HTTP or charting dependencies.
-
----
-
-## ▶️ How to Run the Project
+## 💻 Installation and Setup
 
 ### Requirements
-- **Node.js 18+**
-- **npm**
-- A free **OpenWeatherMap API key**
 
-### 1. Get the project
+- Node.js 18 or later
+- npm
+- Git
+- A free OpenWeatherMap API key
+
+### Steps
+
+1. Clone the repository:
+
 ```bash
 git clone https://github.com/sanikadshinde264/weather-insights.git
 cd weather-insights
 ```
 
-### 2. Install dependencies
+2. Install dependencies:
+
 ```bash
 npm install
 ```
 
-### 3. Add your API key
-Open `src/App.js` and replace the placeholder with your OpenWeatherMap key:
+3. Open `src/App.js` and replace the placeholder with your API key:
+
 ```js
-const API_KEY = "YOUR API_KEY_HERE"; // Replace with your actual OpenWeatherMap API key
+const API_KEY = "YOUR API_KEY_HERE";
 ```
 
-### 4. Start the development server
+## ▶️ How to Run the Project
+
+Start the development server:
+
 ```bash
 npm start
 ```
 
-### 5. Open the app
-```
-http://localhost:3000
-```
----
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## 📸 Screenshots
 
----
+### Home Screen
 
-## 🚀 Future Work
-- Move the API key into a `.env` file instead of hardcoding it in `App.js`
-- Add hourly/daily forecast data alongside current conditions
-- Replace the simulated live-trend graph with real historical/forecast temperature data
-- Add unit toggles (°C / °F)
-- Add recent-search history
+![Weather Insights home screen](screenshots/home.png)
+
+### Weather Result
+
+![Weather details and temperature graph](screenshots/result.png)
+
+## 🚀 Live Demo
+
+Coming soon.
+
+## 🔮 Future Enhancements
+
+- Move the API key into a `.env` file
+- Add hourly and daily forecasts
+- Use real forecast or historical data in the temperature graph
+- Add °C / °F toggle
+- Add recent search history
 - Add dark mode
 
----
+## 👤 Author
 
-## 👤 Author & Contact
-**Sanika Shinde** <br>
-📧 [sanikadshinde264@gmail.com] | 🔗 [www.linkedin.com/in/sanikadshinde264] 
+**Sanika Shinde**
+
+- 📧 **Email:** [sanikadshinde264@gmail.com](mailto:sanikadshinde264@gmail.com)
+- 💼 **LinkedIn:** [linkedin.com/in/sanikadshinde264](https://www.linkedin.com/in/sanikadshinde264)
+- 🐙 **GitHub:** [github.com/sanikadshinde264](https://github.com/sanikadshinde264)
+
+---
+ 
+⭐ Thank you for visiting my repository!
